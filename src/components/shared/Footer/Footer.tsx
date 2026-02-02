@@ -15,24 +15,6 @@ import NewsLetter from "./NewsLetter";
 import { TServices } from "@/types";
 
 const Footer = async () => {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_API_URL}/services/get-services`,
-    {
-      cache: "no-store",
-    }
-  );
-  const servicesData = await res.json();
-  const sortedServices: TServices[] = servicesData?.data.services?.sort(
-    (a: TServices, b: TServices) => a.priority - b.priority
-  );
-
-  if (!sortedServices || !servicesData) {
-    return (
-      <h1 className="mt-10 flex items-center justify-center text-3xl capitalize ">
-        Oops! Services data not found!{" "}
-      </h1>
-    );
-  }
 
   return (
     <>
@@ -178,19 +160,6 @@ const Footer = async () => {
                 </li>
               </ul>
             </div>
-            {/* <div className="md:text-left w-full md:w-auto px-4">
-              <h4>Services</h4>
-
-              {
-                sortedServices.map((data) => (
-                  <ul key={data._id} className="space-y-5 mt-5">
-                    <Link href={`/services/${data._id}`}>  <li>{data?.category}</li></Link>
-                  </ul>
-                ))
-
-              }
-
-            </div> */}
             <div className="md:text-left w-full md:w-auto px-4">
               <h4>Resources</h4>
               <ul className="space-y-5 mt-5">
